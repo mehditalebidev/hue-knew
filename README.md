@@ -58,3 +58,7 @@ Requirements: Node.js 20 or newer and a Cloudflare account (free plan).
 
 `public/privacy.html` is the privacy page that Google asks for on the OAuth consent screen. Change it
 to your own details before you publish.
+
+## License
+
+MIT, see `LICENSE`.
