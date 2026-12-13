@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Hue Knew</title>
+  <meta name="description" content="What Hue Knew stores about you and why.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='14' height='20' rx='4' fill='%23e8594a'/%3E%3Crect x='16' y='6' width='14' height='20' rx='4' fill='%23ee6a5a'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #e8e8ea; --surface: #f6f6f7; --text: #1a1a1e; --muted: #5b5b64; --border: #c8c8cd;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1b1b1e; --surface: #252529; --text: #ececef; --muted: #9c9ca5; --border: #3b3b41; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 16px; background: var(--bg); color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px 20px; }
+    h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.02em; }
+    .date { color: var(--muted); font-size: 0.85rem; margin: 0 0 20px; }
+    h2 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 26px 0 6px; }
+    ul { padding-left: 20px; }
+    a { color: var(--text); font-weight: 700; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy</h1>
+  <p class="date">Hue Knew · last updated 28 September 2026</p>
+
+  <p>Hue Knew is a color-perception game. You can play solo without an account; signing in is only
+  needed for ranked matches. It collects only what it needs to work.</p>
+
+  <h2>What we store</h2>
+  <ul>
+    <li><b>Your email address</b> from Google sign-in. It identifies your account and is never shown to other people.</li>
+    <li><b>Your first name</b>, if Google provides it. It's shown to your opponents and on the public leaderboard.</li>
+    <li><b>Your ranked results</b>: your rating, win/loss record, and each ranked match (the colors, both players' guesses and scores).</li>
+    <li><b>A sign-in cookie</b> that keeps you logged in for up to 30 days. There are no ads, trackers or analytics cookies.</li>
+  </ul>
+  <p>Solo games are never sent to the server. Your best scores stay in your browser.</p>
+
+  <h2>What we don't do</h2>
+  <p>We don't sell or share your data, send newsletters, or use your Google account for anything beyond
+  reading your email address and name at sign-in.</p>
+
+  <h2>Where it lives</h2>
+  <p>Data is stored on Cloudflare (Workers, Durable Objects and D1).</p>
+
+  <h2>Deleting your data</h2>
+  <p>To delete your account, contact the operator using the support email shown on Google's sign-in screen.</p>
+
+  <p><a href="/">← Back to Hue Knew</a></p>
+</main>
+</body>
+</html>

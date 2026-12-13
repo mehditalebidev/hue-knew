@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hue-knew",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Only these paths hit the worker code; everything else is served straight from ./public.
+    "run_worker_first": ["/api/*"]
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+
+  // Accounts, sessions, ratings, match history. Apply schema: npx wrangler d1 execute hue-knew --remote --file schema.sql
+  "d1_databases": [
+    { "binding": "DB", "database_name": "hue-knew", "database_id": "f1c99fff-4e26-46e9-bbc4-5fee22144541" }
+  ],
+  // Lobby: one matchmaking queue. Match: one per ranked duel. Both SQLite-backed (free plan).
+  "durable_objects": {
+    "bindings": [
+      { "name": "LOBBY", "class_name": "Lobby" },
+      { "name": "MATCH", "class_name": "Match" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby", "Match"] }],
+  // Daily: delete expired sessions.
+  "triggers": { "crons": ["23 4 * * *"] }
+
+  // Secrets (npx wrangler secret put …): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+}
